@@ -1,12 +1,32 @@
 ## MacChanger Automation Tool
 ### Table of Contents
-1. [Overview](#1-overview)
-2. [Features](#2-features)
-3. [Built With](#3-built-with)
-4. [Contact](#4-contact)
-5. [Acknowledgements](#5-acknowledgements)
-### 1. Overview
-A MAC address changer for increased local network privacy for Linux devices. Changing your MAC address regularly makes it harder for attackers to fingerprint you based on your activity.
+1. [The Problem](#1-the-problem)
+2. [Discovery](#2-discovery)
+3. [Exploration](#3-exploration)
+4. [The Solution](#4-the-solution)
+    1. [Overview](#41-overview)
+    2. [Features](#42-features)
+    3. [Built With](#43-built-with)
+5. [Contact](#5-contact)
+6. [Acknowledgements](#6-acknowledgements)
+### 1. The Problem
+When using public WiFi networks, there's an increased risk of crossing paths with ill-intended hackers that want to collect your data or make all sorts of attacks on you and possibly your data and/or your bank account.
+### 2. Discovery
+There's more than one way to address this problem. And no one single solution solves the problem entirely. A great solution is, of course, using a VPN (for your web traffic and DNS requests). This greatly reduces the odds of having your data intercepted and other attacks as well. Another example is hardening your system against attacks.
+
+However, it may not be enough for some people or in some situations. Hackers constantly use information they collect from the network to deploy attacks against their victims. One such information is the MAC Address of the device you're connecting with. It typically gives off a lot of information regarding the kind of device you're using. And this may be enough for exploring known vulnerabilities on specific devices that were not (or cannot be) patched.
+### 3. Exploration
+A great way to address this would be simply to change your MAC address. However, every time your machine reboots, it re-reads the MAC address given by your hardware and uses it to connect to networks. This means that changing your MAC address alone isn't enough to change it for good.
+
+You could, of course, try to directly manipulate your hardware. But that can be a very tricky endeavor, especially for those who aren't technical, if at all possible, depending on your hardware.
+
+Another option would be to make a script to change your MAC address every time your device reboots (and possibly on a regular basis). As it turns out, a tool was already made available for the heavy lifting for Linux: [macchanger](https://github.com/alobbs/macchanger). But it has to be explicitly used in order to work and requires manually disabling your device's network capabilities to do so.
+### 4. The Solution
+This script wraps around [macchanger](https://github.com/alobbs/macchanger) so that it's more easily used and it's automatically used, allowing you to lean back and let it do the heavy lifting for you.
+
+Note that you may not want to change your MAC address too often, as it might overload the MAC address tables of the available networks and lock you out temporarily. You may not want to change your MAC address to something completely random either, as it would make it very obvious to attackers that you're messing with your MAC address for some reason. 
+#### 4.1. Overview
+A MAC address changer for increased local network privacy for Linux devices. Changing your MAC address regularly makes it harder for attackers to fingerprint you based on your activity and prevents them from getting information out of your hardware to more effectivelly attack you.
 
 It changes your MAC address to a vendor-valid MAC address instead of a completely randomizing it. This is intended for not making it obvious that you're trying to spoof your real MAC address, as completely random MAC addresses aren't guaranteed to be of valid vendors and, therefore, more obvious to spot by an attacker.
 
@@ -32,7 +52,7 @@ The options stand for:
 For automation purposes, this tool is intended to be used together with `cron` jobs in order to set the frequency with which it runs. The greater the frequency, the greater the privacy.
 
 It should also work fine with `bind` in order to make it easy to change the MAC address through the terminal.
-### 2. Features
+#### 4.2. Features
 The technical features include:
 1. Multiple run options capability;
 2. Dry run capability;
@@ -41,9 +61,9 @@ The technical features include:
 5. An exit function that displays error codes, if errors are found;
 6. A verbose option;
 7. Automatically gets the ethernet interface;
-### 3. Built With
+#### 4.3. Built With
 This project was built with Bash and upon [macchanger](https://github.com/alobbs/macchanger), adding more capabilities and automation around it.
-### 4. Contact
+### 5. Contact
 You can find contact information [here](https://rchash.github.io/rc-portfolio.github.io/).
-### 5. Acknowledgements
+### 6. Acknowledgements
 None.
